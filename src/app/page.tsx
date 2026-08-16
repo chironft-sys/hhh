@@ -128,7 +128,7 @@ export default function Home() {
   }, [setProducts]);
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-dark via-slate-900 to-dark">
+    <main className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-900 to-black">
       <Navbar />
       <Hero />
       <CarouselSection />
