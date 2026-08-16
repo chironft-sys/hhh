@@ -19,40 +19,22 @@ export interface Product {
 
 interface ProductStore {
   products: Product[];
-  filteredProducts: Product[];
-  selectedCategory: 'all' | 'bots' | 'subscriptions';
+  selectedCategory: string;
   setProducts: (products: Product[]) => void;
-  filterByCategory: (category: 'all' | 'bots' | 'subscriptions') => void;
+  filterByCategory: (category: string) => void;
   getProductById: (id: string) => Product | undefined;
+  filteredProducts: Product[];
 }
 
 export const useProductStore = create<ProductStore>((set, get) => ({
   products: [],
-  filteredProducts: [],
   selectedCategory: 'all',
-  
-  setProducts: (products) => {
-    set({ products });
-    const { selectedCategory } = get();
-    if (selectedCategory === 'all') {
-      set({ filteredProducts: products });
-    } else {
-      set({ filteredProducts: products.filter(p => p.category === selectedCategory) });
-    }
-  },
-  
-  filterByCategory: (category) => {
-    const { products } = get();
-    set({ selectedCategory: category });
-    if (category === 'all') {
-      set({ filteredProducts: products });
-    } else {
-      set({ filteredProducts: products.filter(p => p.category === category) });
-    }
-  },
-  
-  getProductById: (id) => {
-    const { products } = get();
-    return products.find(p => p.id === id);
+  setProducts: (products) => set({ products }),
+  filterByCategory: (category) => set({ selectedCategory: category }),
+  getProductById: (id) => get().products.find((p) => p.id === id),
+  get filteredProducts() {
+    const { products, selectedCategory } = get();
+    if (selectedCategory === 'all') return products;
+    return products.filter((p) => p.category === selectedCategory);
   },
 }));
